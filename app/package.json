@@ -1,0 +1,69 @@
+{
+  "name": "app",
+  "scripts": {
+    "android": "expo run:android",
+    "android:build": "expo prebuild -p android",
+    "build": "tsc --noEmit && npm run android:build",
+    "ci": "tsc --noEmit && npm run lint:check && npm run format:check && npm run android:build",
+    "dev": "expo start --clear --dev-client --reset-cache",
+    "doctor": "npx -y expo-doctor@latest",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "ios": "expo run:ios",
+    "lint": "expo lint --fix",
+    "lint:check": "expo lint",
+    "start": "expo start",
+    "web": "expo start --web"
+  },
+  "displayName": "SnoozePool",
+  "description": "Lock 10 SKR, set an alarm, and keep the stake if you wake up in time.",
+  "usecase": "Mobile",
+  "keywords": [
+    "expo",
+    "mobile-wallet-adapter",
+    "react-native",
+    "solana-kit",
+    "uniwind",
+    "tailwind"
+  ],
+  "main": "./index.js",
+  "version": "1.0.0",
+  "dependencies": {
+    "@expo/metro-runtime": "~55.0.6",
+    "@react-native-async-storage/async-storage": "3.1.1",
+    "@sentry/react-native": "^8.30.0",
+    "@solana/kit": "^6.1.0",
+    "@wallet-ui/react-native-kit": "^4.0.1",
+    "convex": "^1.46.0",
+    "expo": "~55.0.23",
+    "expo-camera": "~55.0.23",
+    "expo-constants": "~55.0.17",
+    "expo-dev-client": "^55.0.18",
+    "expo-device": "~55.0.21",
+    "expo-linking": "~55.0.8",
+    "expo-notifications": "~55.0.27",
+    "expo-router": "~55.0.7",
+    "expo-status-bar": "~55.0.4",
+    "expo-system-ui": "~55.0.22",
+    "react": "~19.2.0",
+    "react-dom": "19.2.0",
+    "react-native": "0.83.6",
+    "react-native-quick-crypto": "^1.0.7",
+    "react-native-safe-area-context": "~5.6.2",
+    "react-native-screens": "~4.23.0",
+    "tailwindcss": "~4.1.16",
+    "uniwind": "~1.0.0",
+    "wakepool-alarm": "file:modules/wakepool-alarm"
+  },
+  "devDependencies": {
+    "@types/react": "~19.2.14",
+    "eslint": "^9.25.0",
+    "eslint-config-expo": "~55.0.0",
+    "prettier": "^3.8.1",
+    "typescript": "~5.9.2"
+  },
+  "private": true,
+  "overrides": {
+    "@react-native-async-storage/async-storage": "3.1.1"
+  }
+}

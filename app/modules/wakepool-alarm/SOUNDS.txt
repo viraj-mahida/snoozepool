@@ -1,0 +1,1 @@
+Original SnoozePool alarm loops (Pulse, Classic Bell, Early Light, Klaxon). Written for this app. CC0 1.0 public domain.

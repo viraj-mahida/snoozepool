@@ -1,0 +1,34 @@
+node_modules/
+.convex/
+.env
+.env.local
+program/target/
+program/keys/
+app/.expo/
+app/google-services.json
+*.jks
+
+# Android / Gradle. Local modules keep android/src; only compiler output is ignored.
+# `build/` matches every directory of that name (the Expo module's android/build).
+build/
+.gradle/
+.kotlin/
+local.properties
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aar
+*.ap_
+*.aab
+*.dex
+*.class
+
+# Local deployment and signing material
+.env.*
+!.env.example
+*-keypair.json
+*.keystore
+*.pem
+*.p12
+*.key
+.aws/
