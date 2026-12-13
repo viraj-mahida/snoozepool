@@ -10,7 +10,7 @@ SnoozePool is an Android alarm clock with something at stake. Pick one activity 
 | --- | --- |
 | ![Staked alarm](docs/screens/03-staked-ring.jpg) | ![Twenty-step walk](docs/screens/04-walk-mission.jpg) |
 
-These [emulator screenshots](docs/screens/) show the wake flow on a local validator before the market brief was added. They predate the current one-signature flow, so the screens after check-in no longer exist. Some internal names (the Android package `com.wakepool.app`, the `wakepool-alarm` native module and the `wakepool` program crate) still use the app's earlier name, WakePool.
+These [screenshots](docs/screens/) are from an earlier emulator build. They predate the current one-signature wake-up and the morning brief, so the screens after check-in no longer exist in the app. Some internal names (the Android package `com.wakepool.app`, the `wakepool-alarm` native module and the `wakepool` program crate) still use the app's earlier name, WakePool.
 
 ## Features
 
@@ -79,7 +79,7 @@ The upgrade authority is a separate deployer wallet, `2ZmJoqvpPt6mVxjLr8UKavkqRC
 
 The devnet program has been upgraded in place to this revision. The program ID, account layouts (including the 170-byte v3 position), instruction arguments and account lists are unchanged. Existing v3 accounts need no migration. New commits enforce the 14-day limit. Existing positions can still settle.
 
-The previous deployment passed the [17 fast checks](docs/images/devnet-tests-passing.png) and [7 timed wake checks](docs/images/devnet-wake-tests-passing.png). The timed run covered round 41594, including a rejected early claim. A successful end-of-round claim has local LiteSVM coverage. The full devnet claim run is still pending.
+The previous deployment passed the [18 fast checks](docs/images/devnet-tests-passing.png) and [7 timed wake checks](docs/images/devnet-wake-tests-passing.png). The timed run covered round 41594, including a rejected early claim. A successful end-of-round claim has local LiteSVM coverage. The full devnet claim run is still pending.
 
 Maintainers only, with the existing devnet identities held outside the repo. Review [the deploy script](scripts/deploy-devnet.sh) and its local Solana configuration and key file handling before running it. Deployment uses `DEPLOYER` and `PROGRAM_KEYPAIR`. The [test harness](tests/devnet/common.ts) uses paths in `DEPLOYER`, `MINT_KEYPAIR`, `MINT_AUTHORITY` and `OPERATOR_KEYPAIR`. Keep mint authority separate from the scheduler.
 
@@ -265,6 +265,8 @@ npm run test:showcase
 | --- | --- |
 | Core on-chain flow (10) | Vault deposit and withdraw, setting an alarm, the one-signature wake-up, cancelling, the scheduler acting with consent, a lone check-in confirmed later, a no-show marked missed, a full round's payout, a refund when nobody wakes, and the public wake record |
 | Safety checks (16) | Consent for the scheduler, strangers unable to commit, check in or withdraw for someone else, locked stake, the cancel cutoff, booking rules, the wake and confirm windows, settling only once, payouts waiting for round end, rent and funds going only to the right accounts, and misses that can't be hidden from the wake record |
+
+![Showcase suite passing: 26 tests, 0 failed](docs/images/showcase-tests-passing.png)
 
 The suite lives in [tests/showcase](tests/showcase/showcase.test.ts). The full set of tests, including the program's Rust unit tests, runs with the commands below.
 
