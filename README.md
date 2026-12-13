@@ -4,7 +4,7 @@ SnoozePool is an Android alarm clock with something at stake. Pick one activity 
 
 **Android · Solana devnet · test tokens only**
 
-[Program on Explorer](https://explorer.solana.com/address/6NAXP2vU9yLjdKUXmJrozir7hWqw2xerBRcUSVFrZWgg?cluster=devnet) · [Setup](#build-and-run) · [Program specification](#program-specification)
+[Program on Explorer](https://explorer.solana.com/address/6NAXP2vU9yLjdKUXmJrozir7hWqw2xerBRcUSVFrZWgg?cluster=devnet) · [Tests](#tests) · [Setup](#build-and-run) · [Program specification](#program-specification)
 
 | Alarm | Walk activity |
 | --- | --- |
@@ -75,9 +75,9 @@ The upgrade authority is a separate deployer wallet, `2ZmJoqvpPt6mVxjLr8UKavkqRC
 
 ### Deployment and test evidence
 
-**The current program includes a change made after the FYEO audit, and that change is not audited.** `FOLLOW_UP_MIN` and `FOLLOW_UP_MAX` in `rules.rs` are now 0, so the confirm window opens at check-in and both instructions fit in one transaction. Nothing else in the program changed. The devnet program must be upgraded before the app's one-signature wake-up works there. See [SECURITY.md](docs/SECURITY.md#one-check-change-after-the-audit-december-2026-not-audited).
+**The current program includes a change made after the FYEO audit, and that change is not audited.** `FOLLOW_UP_MIN` and `FOLLOW_UP_MAX` in `rules.rs` are now 0, so the confirm window opens at check-in and both instructions fit in one transaction. Nothing else in the program changed. See [SECURITY.md](docs/SECURITY.md#one-check-change-after-the-audit-december-2026-not-audited).
 
-The devnet deployment may predate the latest program changes in this repository. **Upgrade in place before testing this revision.** The program ID, account layouts (including the 170-byte v3 position), instruction arguments and account lists are unchanged. Existing v3 accounts need no migration. New commits enforce the 14-day limit. Existing positions can still settle.
+The devnet program has been upgraded in place to this revision. The program ID, account layouts (including the 170-byte v3 position), instruction arguments and account lists are unchanged. Existing v3 accounts need no migration. New commits enforce the 14-day limit. Existing positions can still settle.
 
 The previous deployment passed the [17 fast checks](docs/images/devnet-tests-passing.png) and [7 timed wake checks](docs/images/devnet-wake-tests-passing.png). The timed run covered round 41594, including a rejected early claim. A successful end-of-round claim has local LiteSVM coverage. The full devnet claim run is still pending.
 
@@ -251,8 +251,22 @@ Anchor numbers custom errors from 6000 in declaration order.
 
 `commit` and `cancel` do not emit an event. The position account is the record.
 
-## Build and run
+## Tests
 
+The showcase suite is the 26 tests that matter most. Ten walk through the money flow and sixteen try to break it. Each test runs the compiled program in LiteSVM, an in-memory Solana validator, so it checks the real program rather than a mock.
+
+```bash
+npm ci
+npm run program:build
+npm run test:showcase
+```
+
+| Group | What it shows |
+| --- | --- |
+| Core on-chain flow (10) | Vault deposit and withdraw, setting an alarm, the one-signature wake-up, cancelling, the scheduler acting with consent, a lone check-in confirmed later, a no-show marked missed, a full round's payout, a refund when nobody wakes, and the public wake record |
+| Safety checks (16) | Consent for the scheduler, strangers unable to commit, check in or withdraw for someone else, locked stake, the cancel cutoff, booking rules, the wake and confirm windows, settling only once, payouts waiting for round end, rent and funds going only to the right accounts, and misses that can't be hidden from the wake record |
+
+The suite lives in [tests/showcase](tests/showcase/showcase.test.ts). The full set of tests, including the program's Rust unit tests, runs with the commands below.
 
 ## Build and run
 

@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "test": "node --test convex/rules.test.ts convex/alarms.test.ts tests/chainScan.test.ts tests/wakeMath.test.ts tests/wakeEvidence.test.ts tests/appErrors.test.ts tests/constants.test.ts tests/wakeStats.test.ts tests/wakeMissions.test.ts tests/txStatus.test.ts tests/online.test.ts tests/wakeRecord.test.ts tests/buddies.test.ts tests/photoMatch.test.ts tests/program.test.ts tests/wakeLight.test.ts tests/marketBrief.test.ts tests/sendOutcome.test.ts tests/confirmStep.test.ts tests/currencies.test.ts",
+    "test:showcase": "node --test --test-reporter=spec tests/showcase/showcase.test.ts",
     "test:convex": "vitest run",
     "test:devnet": "node --test --test-concurrency=1 tests/devnet/fast.test.ts",
     "test:devnet:wake": "node --test --test-concurrency=1 tests/devnet/wake.test.ts",
