@@ -1,0 +1,31 @@
+{
+  "name": "wakepool",
+  "private": true,
+  "scripts": {
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test convex/rules.test.ts convex/alarms.test.ts tests/chainScan.test.ts tests/wakeMath.test.ts tests/wakeEvidence.test.ts tests/appErrors.test.ts tests/constants.test.ts tests/wakeStats.test.ts tests/wakeMissions.test.ts tests/txStatus.test.ts tests/online.test.ts tests/wakeRecord.test.ts tests/buddies.test.ts tests/photoMatch.test.ts tests/program.test.ts tests/wakeLight.test.ts tests/marketBrief.test.ts tests/sendOutcome.test.ts tests/confirmStep.test.ts tests/currencies.test.ts",
+    "test:showcase": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test --test-reporter=spec tests/showcase/showcase.test.ts",
+    "test:convex": "vitest run",
+    "test:devnet": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test --test-concurrency=1 tests/devnet/fast.test.ts",
+    "test:devnet:wake": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test --test-concurrency=1 tests/devnet/wake.test.ts",
+    "test:devnet:claim": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test --test-concurrency=1 tests/devnet/claim.test.ts",
+    "program:test": "cargo test --manifest-path program/Cargo.toml",
+    "program:build": "cargo build-sbf --manifest-path program/Cargo.toml",
+    "program:fmt": "cargo fmt --manifest-path program/Cargo.toml --check"
+  },
+  "dependencies": {
+    "@solana/spl-token": "^0.4.14",
+    "@solana/web3.js": "^1.99.0",
+    "convex": "^1.46.0",
+    "tweetnacl": "^1.0.3"
+  },
+  "devDependencies": {
+    "@edge-runtime/vm": "^5.0.0",
+    "@types/node": "^22.20.7",
+    "convex-test": "^0.0.76",
+    "litesvm": "^1.6.1",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

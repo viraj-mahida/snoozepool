@@ -1,0 +1,22 @@
+[toolchain]
+anchor_version = "1.2.1"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+wakepool = "6NAXP2vU9yLjdKUXmJrozir7hWqw2xerBRcUSVFrZWgg"
+
+[programs.devnet]
+wakepool = "6NAXP2vU9yLjdKUXmJrozir7hWqw2xerBRcUSVFrZWgg"
+
+[provider]
+cluster = "devnet"
+# Default only. Devnet deploy uses a separate deployer keypair, which is the
+# fee payer and the upgrade authority. It must not be the program id.
+#   anchor deploy --provider.cluster devnet --provider.wallet "$DEPLOYER"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "cargo test -p wakepool -- --nocapture"
