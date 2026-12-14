@@ -403,12 +403,20 @@ export function upcomingAlarmTimes(
 }
 
 export const TOO_SOON_MESSAGE =
-  "Challenges need at least 1 hour's notice. Pick a later time, or use a free alarm for this one.";
+  "Challenges need at least 1 hour 10 minutes' notice. Pick a later time, or use a free alarm for this one.";
 
 /**
- * Next challenge ring the crank can still book: at least MIN_LEAD_SECONDS
- * away, or the program refuses the commit and the alarm would ring with no
- * SKR on it. A repeat skips to its next day; a one-off that is too soon
+ * Lead a challenge needs when it is saved or turned back on. The crank books
+ * every 5 minutes, so a challenge saved just over the program's 1 hour could
+ * be under an hour away by the next run and never get booked. The extra
+ * 10 minutes leave room for that wait.
+ */
+export const SAVE_LEAD_SECONDS = MIN_LEAD_SECONDS + 10 * 60;
+
+/**
+ * Next challenge ring to schedule when saving: at least SAVE_LEAD_SECONDS
+ * away, so the crank still has time to book it before the program's 1 hour
+ * minimum. A repeat skips to its next day; a one-off that is too soon
  * returns null so the caller can say so.
  */
 export function nextChallengeTs(
@@ -419,9 +427,9 @@ export function nextChallengeTs(
   zone: AlarmZone,
 ): number | null {
   const soonest = nextAlarmTsForZone(now, hour, minute, days, zone);
-  if (soonest >= now + MIN_LEAD_SECONDS) return soonest;
+  if (soonest >= now + SAVE_LEAD_SECONDS) return soonest;
   if (days === 0) return null;
-  return nextAlarmTsForZone(now + MIN_LEAD_SECONDS, hour, minute, days, zone);
+  return nextAlarmTsForZone(now + SAVE_LEAD_SECONDS, hour, minute, days, zone);
 }
 
 export function formatRepeat(days: number) {

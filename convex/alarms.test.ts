@@ -94,7 +94,7 @@ test("zone fallback: bad IANA name uses the offset, then the runtime zone", () =
   );
 });
 
-test("challenges are always booked at least an hour ahead", () => {
+test("challenges are always saved at least 1 hour 10 minutes ahead", () => {
   const zone = { timeZone: "Asia/Kolkata" };
   // 06:10 IST on Thu 22 Oct 2026.
   const now = Math.floor(Date.UTC(2026, 9, 22, 0, 40, 0) / 1000);
@@ -111,6 +111,26 @@ test("challenges are always booked at least an hour ahead", () => {
   assert.equal(
     iso(nextChallengeTs(now, 8, 0, 0, zone)),
     "2026-10-22T02:30:00.000Z",
+  );
+});
+
+test("a challenge saved just over an hour ahead is refused so the crank can still book it", () => {
+  const zone = { timeZone: "Asia/Kolkata" };
+  // 06:10 IST on Thu 22 Oct 2026.
+  const now = Math.floor(Date.UTC(2026, 9, 22, 0, 40, 0) / 1000);
+  const iso = (ts: number | null) =>
+    ts == null ? null : new Date(ts * 1000).toISOString();
+  // 07:11 is 61 min away: too close for the 5-minute booking job...
+  assert.equal(nextChallengeTs(now, 7, 11, 0, zone), null);
+  // ...a daily repeat moves to tomorrow...
+  assert.equal(
+    iso(nextChallengeTs(now, 7, 11, EVERY_DAY, zone)),
+    "2026-10-23T01:41:00.000Z",
+  );
+  // ...and 07:20, exactly 1h10m away, is fine.
+  assert.equal(
+    iso(nextChallengeTs(now, 7, 20, 0, zone)),
+    "2026-10-22T01:50:00.000Z",
   );
 });
 
