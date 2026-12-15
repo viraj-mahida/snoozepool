@@ -6,6 +6,10 @@ SnoozePool is an Android alarm clock built for Solana Mobile. You pick one activ
 
 Program ID (devnet): [`6NAXP2vU9yLjdKUXmJrozir7hWqw2xerBRcUSVFrZWgg`](https://explorer.solana.com/address/6NAXP2vU9yLjdKUXmJrozir7hWqw2xerBRcUSVFrZWgg?cluster=devnet)
 
+## Demo video
+
+[Watch the SnoozePool demo on X](https://x.com/SnoozePool/status/2132760431932637190)
+
 ## Download the APK
 
 [Download SnoozePool.apk](https://drive.google.com/file/d/1D43lSK5b68-QA6CWoQ48qAqjQ5PiRt4I/view?usp=drivesdk) (Android, devnet)
