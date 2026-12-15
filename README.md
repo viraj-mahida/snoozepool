@@ -12,7 +12,9 @@ Program ID (devnet): [`6NAXP2vU9yLjdKUXmJrozir7hWqw2xerBRcUSVFrZWgg`](https://ex
 
 ## Download the APK
 
-[Download SnoozePool.apk](https://drive.google.com/file/d/1D43lSK5b68-QA6CWoQ48qAqjQ5PiRt4I/view?usp=drivesdk) (Android, devnet)
+[Download SnoozePool.apk](https://github.com/viraj-mahida/snoozepool/releases/download/Beta/SnoozePool.apk) (Android, devnet)
+
+All builds and release notes: [Releases](https://github.com/viraj-mahida/snoozepool/releases)
 
 ## Screenshots
 
