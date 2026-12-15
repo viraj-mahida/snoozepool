@@ -8,7 +8,7 @@ Program ID (devnet): [`6NAXP2vU9yLjdKUXmJrozir7hWqw2xerBRcUSVFrZWgg`](https://ex
 
 ## Demo video
 
-[Watch the SnoozePool demo on X](https://x.com/SnoozePool/status/2132760431932637190)
+[![Watch the SnoozePool demo on X](docs/images/demo-thumbnail.jpg)](https://x.com/SnoozePool/status/2132760431932637190)
 
 ## Download the APK
 
